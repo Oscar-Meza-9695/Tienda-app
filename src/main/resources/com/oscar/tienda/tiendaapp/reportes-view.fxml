@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.oscar.tienda.tiendaapp.ReporteController"
+      prefHeight="700" prefWidth="880"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+
+    <!-- Encabezado -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Button text="← Volver" onAction="#volver"
+                style="-fx-background-color: #546e7a; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 6 14 6 14;"/>
+        <Label text="Reportes"
+               style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1a2b40;"/>
+    </HBox>
+
+    <Separator style="-fx-background-color: #dde3ea;"/>
+
+    <!-- Selector y filtros -->
+    <VBox spacing="8"
+          style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #dde3ea; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 12; ">
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Reporte:" style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #37474f;"/>
+            <ComboBox fx:id="comboReporte" prefWidth="270"
+                      style="-fx-font-size: 13; -fx-background-radius: 5;"/>
+            <Button text="🔄  Actualizar" onAction="#generarReporte"
+                    style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 6 14 6 14;"/>
+        </HBox>
+
+        <HBox fx:id="filtrosPeriodo" spacing="16" alignment="CENTER_LEFT">
+            <Label text="Período:" style="-fx-font-size: 13; -fx-text-fill: #555;"/>
+            <RadioButton fx:id="rbHoy" text="Hoy" style="-fx-font-size: 13;">
+                <toggleGroup><ToggleGroup fx:id="grupoPeriodo"/></toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbSemana" text="Esta semana" toggleGroup="$grupoPeriodo" style="-fx-font-size: 13;"/>
+            <RadioButton fx:id="rbMes"    text="Este mes"    toggleGroup="$grupoPeriodo" selected="true" style="-fx-font-size: 13;"/>
+            <RadioButton fx:id="rbRango"  text="Rango libre" toggleGroup="$grupoPeriodo" style="-fx-font-size: 13;"/>
+            <HBox fx:id="panelRango" spacing="8" alignment="CENTER_LEFT">
+                <Label text="Desde:" style="-fx-font-size: 13;"/>
+                <DatePicker fx:id="pickerDesde" prefWidth="140"/>
+                <Label text="Hasta:" style="-fx-font-size: 13;"/>
+                <DatePicker fx:id="pickerHasta" prefWidth="140"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <!-- Panel tarjetas resumen -->
+    <VBox fx:id="panelResumen" spacing="10">
+        <HBox spacing="12">
+            <!-- Ventas del período -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #e3f2fd; -fx-background-radius: 8; -fx-border-color: #90caf9; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;">
+                <Label text="🧾  Ventas del período" style="-fx-font-size: 12; -fx-text-fill: #1565c0; -fx-font-weight: bold;"/>
+                <Label fx:id="lblVentasPeriodo" text="0.00$" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #0d47a1;"/>
+            </VBox>
+            <!-- Número de ventas -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #f3e5f5; -fx-background-radius: 8; -fx-border-color: #ce93d8; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;">
+                <Label text="🔢  Número de ventas" style="-fx-font-size: 12; -fx-text-fill: #6a1b9a; -fx-font-weight: bold;"/>
+                <Label fx:id="lblNumVentas" text="0" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #4a148c;"/>
+            </VBox>
+            <!-- Cobros de deuda -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #e8f5e9; -fx-background-radius: 8; -fx-border-color: #a5d6a7; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;">
+                <Label text="💵  Cobros de deuda" style="-fx-font-size: 12; -fx-text-fill: #1b5e20; -fx-font-weight: bold;"/>
+                <Label fx:id="lblPagosRecibidos" text="0.00$" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+            </VBox>
+        </HBox>
+        <HBox spacing="12">
+            <!-- Total en caja -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #fff8e1; -fx-background-radius: 8; -fx-border-color: #ffe082; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;">
+                <Label text="🏦  Total en caja (ventas + cobros)" style="-fx-font-size: 12; -fx-text-fill: #e65100; -fx-font-weight: bold;"/>
+                <Label fx:id="lblTotalCaja" text="0.00$" style="-fx-font-size: 30; -fx-font-weight: bold; -fx-text-fill: #bf360c;"/>
+            </VBox>
+            <!-- Deuda pendiente real -->
+            <VBox spacing="4" HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #fce4ec; -fx-background-radius: 8; -fx-border-color: #f48fb1; -fx-border-radius: 8; -fx-border-width: 1; -fx-padding: 14;">
+                <Label text="⚠  Deuda pendiente (todos los clientes)" style="-fx-font-size: 12; -fx-text-fill: #880e4f; -fx-font-weight: bold;"/>
+                <Label fx:id="lblDeudaTotal" text="0.00$" style="-fx-font-size: 30; -fx-font-weight: bold; -fx-text-fill: #880e4f;"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <!-- Panel tabla -->
+    <VBox fx:id="panelTabla" spacing="6" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tablaReporte" VBox.vgrow="ALWAYS"
+                   style="-fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #dde3ea; -fx-border-width: 1;">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="col1" text="" prefWidth="200"/>
+                <TableColumn fx:id="col2" text="" prefWidth="160"/>
+                <TableColumn fx:id="col3" text="" prefWidth="150"/>
+                <TableColumn fx:id="col4" text="" prefWidth="140"/>
+                <TableColumn fx:id="col5" text="" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="Sin datos para mostrar" style="-fx-text-fill: #9e9e9e; -fx-font-style: italic;"/>
+            </placeholder>
+        </TableView>
+        <Label fx:id="lblTotales" text=""
+               style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #37474f;"/>
+    </VBox>
+
+    <Label fx:id="lblEstado" text="" style="-fx-font-size: 12; -fx-text-fill: #607d8b;"/>
+</VBox>

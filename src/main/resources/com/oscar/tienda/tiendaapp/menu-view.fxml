@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox alignment="CENTER" spacing="14"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.oscar.tienda.tiendaapp.MenuController"
+      prefHeight="500" prefWidth="400"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="50" right="50" bottom="50" left="50"/></padding>
+
+    <!-- Título -->
+    <Label text="🛒  Tienda Danny"
+           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1a2b40;"/>
+    <Label text="¿Qué deseas hacer?"
+           style="-fx-font-size: 13; -fx-text-fill: #607d8b;"/>
+
+    <Separator style="-fx-background-color: #dde3ea;" prefWidth="300"/>
+
+    <Button text="🧾   Ventas" onAction="#abrirVentas" prefWidth="300"
+            style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 10 0 10 0;"/>
+
+    <Button text="📦   Productos" onAction="#abrirProductos" prefWidth="300"
+            style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 10 0 10 0;"/>
+
+    <Button text="👥   Clientes y Deudas" onAction="#abrirDeudas" prefWidth="300"
+            style="-fx-background-color: #e65100; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 10 0 10 0;"/>
+
+    <Button text="📊   Reportes" onAction="#abrirReportes" prefWidth="300"
+            style="-fx-background-color: #6a1b9a; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 10 0 10 0;"/>
+
+    <Separator style="-fx-background-color: #dde3ea;" prefWidth="300"/>
+
+    <Button text="🚪   Cerrar Sesión" onAction="#cerrarSesion" prefWidth="300"
+            style="-fx-background-color: #546e7a; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand; -fx-background-radius: 7; -fx-padding: 8 0 8 0;"/>
+</VBox>

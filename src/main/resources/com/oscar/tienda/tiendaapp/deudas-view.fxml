@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.oscar.tienda.tiendaapp.DeudaController"
+      prefHeight="680"
+      prefWidth="780"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding>
+        <Insets top="16" right="20" bottom="16" left="20"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+
+        <Button text="← Volver"
+                onAction="#volver"
+                style="-fx-background-color: #546e7a;
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-font-size: 13;
+                       -fx-cursor: hand;
+                       -fx-background-radius: 5;
+                       -fx-padding: 6 14 6 14;"/>
+
+        <Label text="Clientes y Deudas"
+               style="-fx-font-size: 22;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #1a2b40;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- BLOQUE CLIENTES -->
+    <VBox spacing="8"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 8;
+                 -fx-border-color: #dde3ea;
+                 -fx-border-radius: 8;
+                 -fx-border-width: 1;
+                 -fx-padding: 12;">
+
+        <Label text="👤 Clientes"
+               style="-fx-font-weight: bold;
+                      -fx-font-size: 13;
+                      -fx-text-fill: #37474f;"/>
+
+        <!-- AGREGAR CLIENTE -->
+        <HBox spacing="8" alignment="CENTER_LEFT">
+
+            <Label text="Nuevo:"
+                   style="-fx-font-size: 12;
+                          -fx-text-fill: #555;
+                          -fx-min-width: 55;"/>
+
+            <TextField fx:id="nuevoClienteField"
+                       promptText="Nombre del cliente"
+                       prefWidth="260"
+                       style="-fx-font-size: 13;
+                              -fx-background-radius: 5;
+                              -fx-border-radius: 5;
+                              -fx-border-color: #b0bec5;
+                              -fx-padding: 6;"/>
+
+            <Button text="+ Agregar"
+                    onAction="#agregarCliente"
+                    style="-fx-background-color: #43a047;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-background-radius: 5;
+                           -fx-padding: 6 14 6 14;"/>
+
+            <Label fx:id="mensajeCliente"
+                   text=""
+                   style="-fx-font-size: 12;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+
+        <!-- BUSCAR CLIENTE -->
+        <HBox spacing="8" alignment="CENTER_LEFT">
+
+            <Label text="Buscar:"
+                   style="-fx-font-size: 12;
+                          -fx-text-fill: #555;
+                          -fx-min-width: 55;"/>
+
+            <TextField fx:id="buscarClienteField"
+                       promptText="Buscar cliente..."
+                       prefWidth="260"
+                       style="-fx-font-size: 13;
+                              -fx-background-radius: 5;
+                              -fx-border-radius: 5;
+                              -fx-border-color: #b0bec5;
+                              -fx-padding: 6;"/>
+
+            <Button text="Buscar"
+                    onAction="#buscarCliente"
+                    style="-fx-background-color: #1e88e5;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-background-radius: 5;
+                           -fx-padding: 6 14 6 14;"/>
+
+            <Button text="Ver todos"
+                    onAction="#cargarClientes"
+                    style="-fx-background-color: #546e7a;
+                           -fx-text-fill: white;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-background-radius: 5;
+                           -fx-padding: 6 14 6 14;"/>
+        </HBox>
+    </VBox>
+
+    <!-- TABLA CLIENTES -->
+    <TableView fx:id="tablaClientes"
+               prefHeight="180"
+               minHeight="180"
+               maxHeight="180"
+               style="-fx-background-radius: 8;
+                  -fx-border-radius: 8;
+                  -fx-border-color: #dde3ea;
+                  -fx-border-width: 1;">
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+
+        <columns>
+
+            <TableColumn fx:id="colIdCliente"
+                         text="ID"
+                         minWidth="80"/>
+
+            <TableColumn fx:id="colNombreCliente"
+                         text="Nombre"
+                         minWidth="300"/>
+        </columns>
+
+        <placeholder>
+            <Label text="No hay clientes registrados"
+                   style="-fx-text-fill: #9e9e9e;
+                      -fx-font-style: italic;"/>
+        </placeholder>
+    </TableView>
+
+    <!-- BLOQUE DEUDAS -->
+    <VBox spacing="6"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 8;
+                 -fx-border-color: #dde3ea;
+                 -fx-border-radius: 8;
+                 -fx-border-width: 1;
+                 -fx-padding: 12;">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+
+            <Label text="📋 Deudas del cliente"
+                   style="-fx-font-weight: bold;
+                          -fx-font-size: 13;
+                          -fx-text-fill: #37474f;"/>
+
+            <Button text="Ver deudas"
+                    onAction="#verDeudas"
+                    style="-fx-background-color: #e65100;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-background-radius: 5;
+                           -fx-padding: 6 14 6 14;"/>
+
+            <Button text="Registrar pago"
+                    onAction="#registrarPago"
+                    style="-fx-background-color: #43a047;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-font-size: 13;
+                           -fx-cursor: hand;
+                           -fx-background-radius: 5;
+                           -fx-padding: 6 14 6 14;"/>
+        </HBox>
+
+        <Label fx:id="mensajeDeuda"
+               text=""
+               style="-fx-font-size: 12;
+                      -fx-font-weight: bold;"/>
+    </VBox>
+
+    <!-- TABLA DEUDAS -->
+    <TableView fx:id="tablaDeudas"
+               VBox.vgrow="ALWAYS"
+               style="-fx-background-radius: 8;
+                      -fx-border-radius: 8;
+                      -fx-border-color: #dde3ea;
+                      -fx-border-width: 1;">
+
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+
+        <columns>
+
+            <TableColumn fx:id="colIdDeuda"
+                         text="ID"
+                         prefWidth="50"/>
+
+            <TableColumn fx:id="colFechaDeuda"
+                         text="Fecha"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="colTotalDeuda"
+                         text="Total"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="colPagado"
+                         text="Pagado"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="colPendiente"
+                         text="Pendiente"
+                         prefWidth="90"/>
+
+            <TableColumn fx:id="colDetalle"
+                         text="Detalle"
+                         prefWidth="100"/>
+        </columns>
+
+        <placeholder>
+            <Label text="Selecciona un cliente y pulsa 'Ver deudas'"
+                   style="-fx-text-fill: #9e9e9e;
+                          -fx-font-style: italic;"/>
+        </placeholder>
+    </TableView>
+
+    <!-- RESUMEN -->
+    <HBox spacing="20"
+          alignment="CENTER_LEFT"
+          style="-fx-background-color: white;
+                 -fx-padding: 10;
+                 -fx-background-radius: 6;
+                 -fx-border-color: #dde3ea;
+                 -fx-border-width: 1;
+                 -fx-border-radius: 6;">
+
+        <Label fx:id="total"
+               text="Selecciona un cliente para ver sus deudas"
+               style="-fx-font-size: 14;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #555;"/>
+    </HBox>
+
+</VBox>
